@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 1.5.8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <body class="book toc2 toc-left">
@@ -61,6 +60,56 @@
 <li><a href="#resources-routine-get_http_response">Example response</a></li>
 <li><a href="#resources-routine-get_response_body">Response body</a></li>
 <li><a href="#resources-routine-get_response_fields">Response fields</a></li>
+</ul>
+</li>
+<li><a href="#resources-add-exercise-routine">루틴에 운동 정보 등록하기</a>
+<ul class="sectlevel3">
+<li><a href="#resources-add-exercise-routine_curl_request">Example request</a></li>
+<li><a href="#resources-add-exercise-routine_http_request">HTTP request</a></li>
+<li><a href="#resources-add-exercise-routine_request_body">Request body</a></li>
+<li><a href="#resources-add-exercise-routine_http_response">Example response</a></li>
+<li><a href="#resources-add-exercise-routine_response_body">Response body</a></li>
+<li><a href="#resources-add-exercise-routine_response_fields">Response fields</a></li>
+</ul>
+</li>
+<li><a href="#resources-get-routine-full-infromation">루틴 상세 정보 가져오기</a>
+<ul class="sectlevel3">
+<li><a href="#resources-get-routine-full-infromation_curl_request">Example request</a></li>
+<li><a href="#resources-get-routine-full-infromation_http_request">HTTP request</a></li>
+<li><a href="#resources-get-routine-full-infromation_request_body">Request body</a></li>
+<li><a href="#resources-get-routine-full-infromation_http_response">Example response</a></li>
+<li><a href="#resources-get-routine-full-infromation_response_body">Response body</a></li>
+<li><a href="#resources-get-routine-full-infromation_response_fields">Response fields</a></li>
+</ul>
+</li>
+<li><a href="#resources-create-routine-category">운동 카테고리를 생성한다.</a>
+<ul class="sectlevel3">
+<li><a href="#resources-create-routine-category_curl_request">Example request</a></li>
+<li><a href="#resources-create-routine-category_http_request">HTTP request</a></li>
+<li><a href="#resources-create-routine-category_request_body">Request body</a></li>
+<li><a href="#resources-create-routine-category_http_response">Example response</a></li>
+<li><a href="#resources-create-routine-category_response_body">Response body</a></li>
+<li><a href="#resources-create-routine-category_response_fields">Response fields</a></li>
+</ul>
+</li>
+<li><a href="#resources-add-routine-to-category">루틴 카테고리에 루틴을 등록한다.</a>
+<ul class="sectlevel3">
+<li><a href="#resources-add-routine-to-category_curl_request">Example request</a></li>
+<li><a href="#resources-add-routine-to-category_http_request">HTTP request</a></li>
+<li><a href="#resources-add-routine-to-category_request_body">Request body</a></li>
+<li><a href="#resources-add-routine-to-category_http_response">Example response</a></li>
+<li><a href="#resources-add-routine-to-category_response_body">Response body</a></li>
+<li><a href="#resources-add-routine-to-category_response_fields">Response fields</a></li>
+</ul>
+</li>
+<li><a href="#resources-get-category-with-routines-info">루틴 카테고리 상세정보를 가져온다.</a>
+<ul class="sectlevel3">
+<li><a href="#resources-get-category-with-routines-info_curl_request">Example request</a></li>
+<li><a href="#resources-get-category-with-routines-info_http_request">HTTP request</a></li>
+<li><a href="#resources-get-category-with-routines-info_request_body">Request body</a></li>
+<li><a href="#resources-get-category-with-routines-info_http_response">Example response</a></li>
+<li><a href="#resources-get-category-with-routines-info_response_body">Response body</a></li>
+<li><a href="#resources-get-category-with-routines-info_response_fields">Response fields</a></li>
 </ul>
 </li>
 </ul>
@@ -362,7 +411,7 @@ Content-Length: 191
 <h4 id="resources-exercise-get_curl_request"><a class="link" href="#resources-exercise-get_curl_request">Example request</a></h4>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl 'http://localhost:8080/exercise/1' -i -X GET \
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl 'http://localhost:8080/exercise?exerciseId=1' -i -X GET \
     -H 'Content-Type: application/json;charset=UTF-8' \
     -H 'Accept: application/hal+json'</code></pre>
 </div>
@@ -374,9 +423,9 @@ Content-Length: 191
 <div class="content">
 <pre class="highlightjs highlight nowrap"><code>{
   "exerciseId" : 1,
-  "exerciseName" : "더블 펀치 어셈블",
-  "exercisePartials" : [ "Chest", "Arm" ],
-  "exerciseMotions" : [ "Press", "Squat" ],
+  "exerciseName" : "벤치 프레스",
+  "exercisePartials" : [ "Chest" ],
+  "exerciseMotions" : [ "Press" ],
   "exerciseTool" : "Barbell"
 }</code></pre>
 </div>
@@ -469,7 +518,7 @@ Content-Length: 191
     -H 'Content-Type: application/json;charset=UTF-8' \
     -H 'Accept: application/hal+json' \
     -d '{
-  "routineName" : "명준 시크릿"
+  "routineName" : "테스트 루틴"
 }'</code></pre>
 </div>
 </div>
@@ -485,7 +534,7 @@ Host: localhost:8080
 Content-Length: 42
 
 {
-  "routineName" : "명준 시크릿"
+  "routineName" : "테스트 루틴"
 }</code></pre>
 </div>
 </div>
@@ -495,7 +544,7 @@ Content-Length: 42
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">HTTP/1.1 201 Created
-Location: http://localhost:8080/routine/5
+Location: http://localhost:8080/routine/6
 Content-Type: application/hal+json;charset=UTF-8
 X-Content-Type-Options: nosniff
 X-XSS-Protection: 1; mode=block
@@ -506,8 +555,8 @@ X-Frame-Options: DENY
 Content-Length: 62
 
 {
-  "routineId" : 5,
-  "routineName" : "명준 시크릿"
+  "routineId" : 6,
+  "routineName" : "테스트 루틴"
 }</code></pre>
 </div>
 </div>
@@ -517,7 +566,7 @@ Content-Length: 62
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight nowrap"><code>{
-  "routineName" : "명준 시크릿"
+  "routineName" : "테스트 루틴"
 }</code></pre>
 </div>
 </div>
@@ -527,8 +576,8 @@ Content-Length: 62
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight nowrap"><code>{
-  "routineId" : 5,
-  "routineName" : "명준 시크릿"
+  "routineId" : 6,
+  "routineName" : "테스트 루틴"
 }</code></pre>
 </div>
 </div>
@@ -659,10 +708,648 @@ Content-Length: 62
 </table>
 </div>
 </div>
+<div class="sect2">
+<h3 id="resources-add-exercise-routine"><a class="link" href="#resources-add-exercise-routine">루틴에 운동 정보 등록하기</a></h3>
+<div class="paragraph">
+<p>'POST' 요청을 사용해서 운동 정보를 루틴에 등록할 수 있다.</p>
+</div>
+<div class="sect3">
+<h4 id="resources-add-exercise-routine_curl_request"><a class="link" href="#resources-add-exercise-routine_curl_request">Example request</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl 'http://localhost:8080/routine/exercise' -i -X POST \
+    -H 'Content-Type: application/json;charset=UTF-8' \
+    -H 'Accept: application/hal+json' \
+    -d '{
+  "routineId" : 5,
+  "exerciseId" : 3
+}'</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-add-exercise-routine_http_request"><a class="link" href="#resources-add-exercise-routine_http_request">HTTP request</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">POST /routine/exercise HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Accept: application/hal+json
+Host: localhost:8080
+Content-Length: 44
+
+{
+  "routineId" : 5,
+  "exerciseId" : 3
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-add-exercise-routine_request_body"><a class="link" href="#resources-add-exercise-routine_request_body">Request body</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code>{
+  "routineId" : 5,
+  "exerciseId" : 3
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-add-exercise-routine_http_response"><a class="link" href="#resources-add-exercise-routine_http_response">Example response</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">HTTP/1.1 200 OK
+Content-Type: application/hal+json;charset=UTF-8
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 1; mode=block
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 62
+
+{
+  "routineId" : 5,
+  "routineName" : "명준 시크릿"
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-add-exercise-routine_response_body"><a class="link" href="#resources-add-exercise-routine_response_body">Response body</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code>{
+  "routineId" : 5,
+  "routineName" : "명준 시크릿"
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-add-exercise-routine_response_fields"><a class="link" href="#resources-add-exercise-routine_response_fields">Response fields</a></h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Path</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>routineId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Number</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">루틴 고유 번호</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>routineName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">루티명</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="resources-get-routine-full-infromation"><a class="link" href="#resources-get-routine-full-infromation">루틴 상세 정보 가져오기</a></h3>
+<div class="paragraph">
+<p>'GET' 요청을 사용해서 루틴에 대한 모든 정보를 가져온다.</p>
+</div>
+<div class="sect3">
+<h4 id="resources-get-routine-full-infromation_curl_request"><a class="link" href="#resources-get-routine-full-infromation_curl_request">Example request</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl 'http://localhost:8080/routine/exercise-list?routineId=5' -i -X GET \
+    -H 'Content-Type: application/json;charset=UTF-8' \
+    -H 'Accept: application/hal+json'</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-get-routine-full-infromation_http_request"><a class="link" href="#resources-get-routine-full-infromation_http_request">HTTP request</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">GET /routine/exercise-list?routineId=5 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Accept: application/hal+json
+Host: localhost:8080</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-get-routine-full-infromation_request_body"><a class="link" href="#resources-get-routine-full-infromation_request_body">Request body</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code></code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-get-routine-full-infromation_http_response"><a class="link" href="#resources-get-routine-full-infromation_http_response">Example response</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">HTTP/1.1 200 OK
+Content-Type: application/hal+json;charset=UTF-8
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 1; mode=block
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 622
+
+{
+  "routineId" : 5,
+  "routineName" : "명준 시크릿",
+  "exerciseList" : [ {
+    "exerciseId" : 2,
+    "exerciseName" : "스쿼트",
+    "exercisePartials" : [ "Leg" ],
+    "exerciseMotions" : [ "Squat" ],
+    "exerciseTool" : "Barbell"
+  }, {
+    "exerciseId" : 1,
+    "exerciseName" : "벤치 프레스",
+    "exercisePartials" : [ "Chest" ],
+    "exerciseMotions" : [ "Press" ],
+    "exerciseTool" : "Barbell"
+  }, {
+    "exerciseId" : 3,
+    "exerciseName" : "데드 리프트",
+    "exercisePartials" : [ "Back" ],
+    "exerciseMotions" : [ "Raise" ],
+    "exerciseTool" : "Barbell"
+  } ]
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-get-routine-full-infromation_response_body"><a class="link" href="#resources-get-routine-full-infromation_response_body">Response body</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code>{
+  "routineId" : 5,
+  "routineName" : "명준 시크릿",
+  "exerciseList" : [ {
+    "exerciseId" : 2,
+    "exerciseName" : "스쿼트",
+    "exercisePartials" : [ "Leg" ],
+    "exerciseMotions" : [ "Squat" ],
+    "exerciseTool" : "Barbell"
+  }, {
+    "exerciseId" : 1,
+    "exerciseName" : "벤치 프레스",
+    "exercisePartials" : [ "Chest" ],
+    "exerciseMotions" : [ "Press" ],
+    "exerciseTool" : "Barbell"
+  }, {
+    "exerciseId" : 3,
+    "exerciseName" : "데드 리프트",
+    "exercisePartials" : [ "Back" ],
+    "exerciseMotions" : [ "Raise" ],
+    "exerciseTool" : "Barbell"
+  } ]
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-get-routine-full-infromation_response_fields"><a class="link" href="#resources-get-routine-full-infromation_response_fields">Response fields</a></h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Path</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>routineId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Number</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">루틴 고유 번호</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>routineName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">루틴명</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>exerciseList[]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Array</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">루틴에 포함된 운동 정보</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>exerciseList[].exerciseId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Number</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">운동 고유 번호</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>exerciseList[].exerciseName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">운동명</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>exerciseList[].exercisePartials</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Array</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">운동 적용 부위</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>exerciseList[].exerciseMotions</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Array</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">운동 사용 동작</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>exerciseList[].exerciseTool</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">운동 사용 기구</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="resources-create-routine-category"><a class="link" href="#resources-create-routine-category">운동 카테고리를 생성한다.</a></h3>
+<div class="paragraph">
+<p>'POST' 요청을 사용해서 루틴카테고리를 등록한다.</p>
+</div>
+<div class="sect3">
+<h4 id="resources-create-routine-category_curl_request"><a class="link" href="#resources-create-routine-category_curl_request">Example request</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl 'http://localhost:8080/category' -i -X POST \
+    -H 'Content-Type: application/json;charset=UTF-8' \
+    -H 'Accept: application/hal+json' \
+    -d '{
+  "categoryType" : "CUSTOM",
+  "categoryName" : "TEST 3-1"
+}'</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-create-routine-category_http_request"><a class="link" href="#resources-create-routine-category_http_request">HTTP request</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">POST /category HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Accept: application/hal+json
+Host: localhost:8080
+Content-Length: 65
+
+{
+  "categoryType" : "CUSTOM",
+  "categoryName" : "TEST 3-1"
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-create-routine-category_request_body"><a class="link" href="#resources-create-routine-category_request_body">Request body</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code>{
+  "categoryType" : "CUSTOM",
+  "categoryName" : "TEST 3-1"
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-create-routine-category_http_response"><a class="link" href="#resources-create-routine-category_http_response">Example response</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">HTTP/1.1 201 Created
+Location: http://localhost:8080/category/10
+Content-Type: application/hal+json;charset=UTF-8
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 1; mode=block
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 87
+
+{
+  "categoryId" : 10,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "TEST 3-1"
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-create-routine-category_response_body"><a class="link" href="#resources-create-routine-category_response_body">Response body</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code>{
+  "categoryId" : 10,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "TEST 3-1"
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-create-routine-category_response_fields"><a class="link" href="#resources-create-routine-category_response_fields">Response fields</a></h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Path</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Number</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 고유번호</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 이름</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryType</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 타입 : 커스텀(일반 유저 가능), 추천(관리자 가능)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="resources-add-routine-to-category"><a class="link" href="#resources-add-routine-to-category">루틴 카테고리에 루틴을 등록한다.</a></h3>
+<div class="paragraph">
+<p>'POST' 요청을 사용해서 루틴카테고리에 루틴을 등록한다.</p>
+</div>
+<div class="sect3">
+<h4 id="resources-add-routine-to-category_curl_request"><a class="link" href="#resources-add-routine-to-category_curl_request">Example request</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl 'http://localhost:8080/category/routine' -i -X POST \
+    -H 'Content-Type: application/json;charset=UTF-8' \
+    -H 'Accept: application/hal+json' \
+    -d '{
+  "categoryId" : 7,
+  "routineId" : 6
+}'</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-add-routine-to-category_http_request"><a class="link" href="#resources-add-routine-to-category_http_request">HTTP request</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">POST /category/routine HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Accept: application/hal+json
+Host: localhost:8080
+Content-Length: 44
+
+{
+  "categoryId" : 7,
+  "routineId" : 6
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-add-routine-to-category_request_body"><a class="link" href="#resources-add-routine-to-category_request_body">Request body</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code>{
+  "categoryId" : 7,
+  "routineId" : 6
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-add-routine-to-category_http_response"><a class="link" href="#resources-add-routine-to-category_http_response">Example response</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">HTTP/1.1 200 OK
+Content-Type: application/hal+json;charset=UTF-8
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 1; mode=block
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 91
+
+{
+  "categoryId" : 7,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "TEST CATEGORY"
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-add-routine-to-category_response_body"><a class="link" href="#resources-add-routine-to-category_response_body">Response body</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code>{
+  "categoryId" : 7,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "TEST CATEGORY"
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-add-routine-to-category_response_fields"><a class="link" href="#resources-add-routine-to-category_response_fields">Response fields</a></h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Path</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Number</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 고유번호</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 이름</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryType</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 타입 : 커스텀(일반 유저 가능), 추천(관리자 가능)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="resources-get-category-with-routines-info"><a class="link" href="#resources-get-category-with-routines-info">루틴 카테고리 상세정보를 가져온다.</a></h3>
+<div class="paragraph">
+<p>'GET' 요청을 사용해서 루틴카테고리 정보를 가져온다.</p>
+</div>
+<div class="sect3">
+<h4 id="resources-get-category-with-routines-info_curl_request"><a class="link" href="#resources-get-category-with-routines-info_curl_request">Example request</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl 'http://localhost:8080/category/routines?categoryId=7' -i -X GET \
+    -H 'Content-Type: application/json;charset=UTF-8' \
+    -H 'Accept: application/hal+json'</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-get-category-with-routines-info_http_request"><a class="link" href="#resources-get-category-with-routines-info_http_request">HTTP request</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">GET /category/routines?categoryId=7 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Accept: application/hal+json
+Host: localhost:8080</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-get-category-with-routines-info_request_body"><a class="link" href="#resources-get-category-with-routines-info_request_body">Request body</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code></code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-get-category-with-routines-info_http_response"><a class="link" href="#resources-get-category-with-routines-info_http_response">Example response</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">HTTP/1.1 200 OK
+Content-Type: application/hal+json;charset=UTF-8
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 1; mode=block
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 254
+
+{
+  "categoryId" : 7,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "TEST CATEGORY",
+  "routineList" : [ {
+    "routineId" : 5,
+    "routineName" : "명준 시크릿"
+  }, {
+    "routineId" : 6,
+    "routineName" : "테스트 루틴"
+  } ]
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-get-category-with-routines-info_response_body"><a class="link" href="#resources-get-category-with-routines-info_response_body">Response body</a></h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight nowrap"><code>{
+  "categoryId" : 7,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "TEST CATEGORY",
+  "routineList" : [ {
+    "routineId" : 5,
+    "routineName" : "명준 시크릿"
+  }, {
+    "routineId" : 6,
+    "routineName" : "테스트 루틴"
+  } ]
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="resources-get-category-with-routines-info_response_fields"><a class="link" href="#resources-get-category-with-routines-info_response_fields">Response fields</a></h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Path</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Number</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 고유번호</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 이름</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryType</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 타입 : 커스텀(일반 유저 가능), 추천(관리자 가능)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>routineList[]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Array</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">카테고리에 포함된 루틴 정보</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>routineList[].routineId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Number</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">루틴 고유번호</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>routineList[].routineName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">루틴 이름</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2019-10-27 19:10:25 +0900
+Last updated 2019-10-29 18:48:55 +0900
 </div>
 </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/styles/github.min.css">
