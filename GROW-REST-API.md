@@ -498,14 +498,14 @@ Content-Length: 191
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>routineId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>responses[].routineId</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Number</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">루틴 고유 번호</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>routineName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>responses[].routineName</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">루티명</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">루틴명</p></td>
 </tr>
 </tbody>
 </table>
@@ -518,7 +518,8 @@ Content-Length: 191
     -H 'Content-Type: application/json;charset=UTF-8' \
     -H 'Accept: application/hal+json' \
     -d '{
-  "routineName" : "테스트 루틴"
+  "categoryId" : 4,
+  "routineName" : "FINAL test"
 }'</code></pre>
 </div>
 </div>
@@ -531,10 +532,11 @@ Content-Length: 191
 Content-Type: application/json;charset=UTF-8
 Accept: application/hal+json
 Host: localhost:8080
-Content-Length: 42
+Content-Length: 57
 
 {
-  "routineName" : "테스트 루틴"
+  "categoryId" : 4,
+  "routineName" : "FINAL test"
 }</code></pre>
 </div>
 </div>
@@ -544,7 +546,7 @@ Content-Length: 42
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">HTTP/1.1 201 Created
-Location: http://localhost:8080/routine/6
+Location: http://localhost:8080/routine/22
 Content-Type: application/hal+json;charset=UTF-8
 X-Content-Type-Options: nosniff
 X-XSS-Protection: 1; mode=block
@@ -552,11 +554,22 @@ Cache-Control: no-cache, no-store, max-age=0, must-revalidate
 Pragma: no-cache
 Expires: 0
 X-Frame-Options: DENY
-Content-Length: 62
+Content-Length: 302
 
 {
-  "routineId" : 6,
-  "routineName" : "테스트 루틴"
+  "responses" : [ {
+    "routineId" : 18,
+    "routineName" : "테스트 루틴123"
+  }, {
+    "routineId" : 19,
+    "routineName" : "테스트 루틴444"
+  }, {
+    "routineId" : 20,
+    "routineName" : "fianl test"
+  }, {
+    "routineId" : 22,
+    "routineName" : "FINAL test"
+  } ]
 }</code></pre>
 </div>
 </div>
@@ -566,7 +579,8 @@ Content-Length: 62
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight nowrap"><code>{
-  "routineName" : "테스트 루틴"
+  "categoryId" : 4,
+  "routineName" : "FINAL test"
 }</code></pre>
 </div>
 </div>
@@ -576,8 +590,19 @@ Content-Length: 62
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight nowrap"><code>{
-  "routineId" : 6,
-  "routineName" : "테스트 루틴"
+  "responses" : [ {
+    "routineId" : 18,
+    "routineName" : "테스트 루틴123"
+  }, {
+    "routineId" : 19,
+    "routineName" : "테스트 루틴444"
+  }, {
+    "routineId" : 20,
+    "routineName" : "fianl test"
+  }, {
+    "routineId" : 22,
+    "routineName" : "FINAL test"
+  } ]
 }</code></pre>
 </div>
 </div>
@@ -599,14 +624,14 @@ Content-Length: 62
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>routineId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>responses[].routineId</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Number</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">루틴 고유 번호</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>routineName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>responses[].routineName</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">루티명</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">루틴명</p></td>
 </tr>
 </tbody>
 </table>
@@ -995,7 +1020,7 @@ Content-Length: 622
     -H 'Accept: application/hal+json' \
     -d '{
   "categoryType" : "CUSTOM",
-  "categoryName" : "TEST 3-1"
+  "categoryName" : "finalTest3"
 }'</code></pre>
 </div>
 </div>
@@ -1008,11 +1033,11 @@ Content-Length: 622
 Content-Type: application/json;charset=UTF-8
 Accept: application/hal+json
 Host: localhost:8080
-Content-Length: 65
+Content-Length: 67
 
 {
   "categoryType" : "CUSTOM",
-  "categoryName" : "TEST 3-1"
+  "categoryName" : "finalTest3"
 }</code></pre>
 </div>
 </div>
@@ -1023,7 +1048,7 @@ Content-Length: 65
 <div class="content">
 <pre class="highlightjs highlight nowrap"><code>{
   "categoryType" : "CUSTOM",
-  "categoryName" : "TEST 3-1"
+  "categoryName" : "finalTest3"
 }</code></pre>
 </div>
 </div>
@@ -1033,7 +1058,7 @@ Content-Length: 65
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight nowrap"><code class="language-http hljs" data-lang="http">HTTP/1.1 201 Created
-Location: http://localhost:8080/category/10
+Location: http://localhost:8080/category/21
 Content-Type: application/hal+json;charset=UTF-8
 X-Content-Type-Options: nosniff
 X-XSS-Protection: 1; mode=block
@@ -1041,13 +1066,29 @@ Cache-Control: no-cache, no-store, max-age=0, must-revalidate
 Pragma: no-cache
 Expires: 0
 X-Frame-Options: DENY
-Content-Length: 87
+Content-Length: 455
 
-{
-  "categoryId" : 10,
+[ {
+  "categoryId" : 16,
   "categoryType" : "CUSTOM",
-  "categoryName" : "TEST 3-1"
-}</code></pre>
+  "categoryName" : "finalTest1"
+}, {
+  "categoryId" : 14,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "제발123"
+}, {
+  "categoryId" : 15,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "finalTest"
+}, {
+  "categoryId" : 17,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "finalTest2"
+}, {
+  "categoryId" : 21,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "finalTest3"
+} ]</code></pre>
 </div>
 </div>
 </div>
@@ -1055,11 +1096,27 @@ Content-Length: 87
 <h4 id="resources-create-routine-category_response_body"><a class="link" href="#resources-create-routine-category_response_body">Response body</a></h4>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight nowrap"><code>{
-  "categoryId" : 10,
+<pre class="highlightjs highlight nowrap"><code>[ {
+  "categoryId" : 16,
   "categoryType" : "CUSTOM",
-  "categoryName" : "TEST 3-1"
-}</code></pre>
+  "categoryName" : "finalTest1"
+}, {
+  "categoryId" : 14,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "제발123"
+}, {
+  "categoryId" : 15,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "finalTest"
+}, {
+  "categoryId" : 17,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "finalTest2"
+}, {
+  "categoryId" : 21,
+  "categoryType" : "CUSTOM",
+  "categoryName" : "finalTest3"
+} ]</code></pre>
 </div>
 </div>
 </div>
@@ -1080,17 +1137,17 @@ Content-Length: 87
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>[].categoryId</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Number</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 고유번호</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>[].categoryName</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 이름</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>categoryType</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>[].categoryType</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">카테고리 타입 : 커스텀(일반 유저 가능), 추천(관리자 가능)</p></td>
 </tr>
